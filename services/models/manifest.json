@@ -1,0 +1,37 @@
+{
+  "IDEA-Research/grounding-dino-base": {
+    "revision": "12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+    "tool": "object_detect",
+    "path": "/models/hf/models--IDEA-Research--grounding-dino-base/snapshots/12bdfa3120f3e7ec7b434d90674b3396eccf88eb",
+    "downloaded_at": "2026-10-31"
+  },
+  "google/deplot": {
+    "revision": "6e76d62430da16986be3426bae32301fb9115397",
+    "tool": "chart_extract",
+    "path": "/models/hf/models--google--deplot/snapshots/6e76d62430da16986be3426bae32301fb9115397",
+    "downloaded_at": "2026-10-31"
+  },
+  "openai/whisper-large-v3-turbo": {
+    "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "tool": "asr",
+    "path": "/models/hf/models--openai--whisper-large-v3-turbo/snapshots/41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+    "downloaded_at": "2026-10-31"
+  },
+  "BAAI/bge-m3": {
+    "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+    "tool": "rag_search",
+    "path": "/models/hf/models--BAAI--bge-m3/snapshots/5617a9f61b028005a4858fdac845db406aefb181",
+    "downloaded_at": "2026-10-31"
+  },
+  "shibing624/macbert4csc-base-chinese": {
+    "revision": "615e6e09ef9a69ec487bc7c641ec3a311e2c11b9",
+    "tool": "text_typos",
+    "path": "/models/hf/models--shibing624--macbert4csc-base-chinese/snapshots/615e6e09ef9a69ec487bc7c641ec3a311e2c11b9",
+    "downloaded_at": "2026-10-31"
+  },
+  "CPJKU/beat_this": {
+    "revision": "final0",
+    "tool": "audio_beat",
+    "source": "beat_this torch.hub checkpoint"
+  }
+}

@@ -1,0 +1,42 @@
+# Self-hosted SearXNG used by the web_search / image_search tools. Only reachable inside the compose network.
+use_default_settings:
+  engines:
+    keep_only:
+      - google
+      - bing
+      - duckduckgo
+      - brave
+      - wikipedia
+      - wikidata
+      - google images
+      - bing images
+      - duckduckgo images
+
+general:
+  instance_name: "teb-searxng"
+  enable_metrics: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "all"
+  formats:
+    - html
+    - json
+
+server:
+  bind_address: "0.0.0.0"
+  port: 8080
+  limiter: false
+  public_instance: false
+  image_proxy: false
+  secret_key: "teb-local-only-change-me"
+
+outgoing:
+  request_timeout: 8.0
+  max_request_timeout: 20.0
+  pool_connections: 50
+  pool_maxsize: 20
+  proxies:
+    all://:
+      - http://host.docker.internal:7897

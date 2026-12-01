@@ -1,0 +1,26 @@
+# Python 3.10+ host runner, released checkers and evidence rules.
+# Compatibility ranges, NOT a historical environment lock. Record pip freeze for each study.
+# Tool-service/task-container dependencies are installed by their Dockerfiles.
+PyYAML>=6.0,<7
+numpy>=1.26,<3
+pandas>=2.1,<3
+scipy>=1.11,<2
+openpyxl>=3.1,<4
+Pillow>=10,<13
+opencv-python-headless>=4.8,<5
+# ssb2_* checkers (upstream evaluation.py imports tqdm)
+tqdm>=4.66,<5
+# individual checkers: toolathlon_interview_report (docx), toolathlon_phd_application / gdp_bazaar_assignments (pypdf).
+# kg_sparql_v1 puts its own vendored rdflib wheel (gold/vendor/) on sys.path; rdflib itself needs pyparsing (and
+# isodate below Python 3.11). Without them the checker fails with ModuleNotFoundError.
+python-docx>=1.1,<2
+pypdf>=4,<7
+pyparsing==3.3.3
+isodate>=0.6,<1; python_version < "3.11"
+# runner/efficiency/provenance.py renders PDF pages with pypdfium2 to check where a step looked; it is imported inside a
+# try/except, so a missing package silently changes labels instead of failing.
+pypdfium2==5.14.0
+# banking_desk_v1 and the tau3_bank_* checkers run vendored tau2-bench code through gold/upstream/loader.py (pydantic)
+pydantic==2.14.2
+# tb4_vf2_speedup_networkx evidence rules check the solver's package against networkx (same version as its verifier)
+networkx==3.4.2

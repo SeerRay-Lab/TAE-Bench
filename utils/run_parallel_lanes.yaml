@@ -1,0 +1,65 @@
+# Lanes for utils/run_parallel.py (selected via `lanes_file:` in its config).
+# capacity = max concurrent attempts of the lane's tasks on one machine; per_replica = per tool-server replica.
+# checker_serial = tasks whose verifier `docker run` is serialised host-wide by the launcher's docker shim
+#   (docs/known_issues.md: the verifier sandbox uid has RLIMIT_NPROC counted across the whole host).
+# Classification source: read-only audit of 2026-11-12 (task.yaml, gold_calls, checker/verifier resources).
+teb191:
+  checker_serial:
+  - adapted/tbs_baseline_free_localization
+  - adapted/tbs_guided_wave_localization
+  - adapted/tbs_virtual_baseline_localizat
+  - adapted/tbs_genomic_model_ranking
+  lanes:
+    asr:
+      per_replica: 1
+      tasks:
+      - adapted/toolathlon_arrange_workspace
+      - expense_audit_v1
+      - original/orig_button_contrast_overlay
+      - original/orig_paint_white_balance
+      - original/orig_owners_vote_pie
+      - original/orig_cpr_pause_rate
+      - original/orig_radar_storm_claim
+    heavy:
+      capacity: 16
+      tasks:
+      - banking_desk_v1
+      - adapted/hle_ca2d_rule_matching
+      - adapted/hle_circuit_total_current
+      - adapted/hle_ecg_longest_rr
+      - adapted/hle_geologic_dip_angle
+      - adapted/hle_goldberg_polyhedron
+      - adapted/hle_sat_reduction_models
+      - adapted/tb4_batched_eval_parity
+      - adapted/tb4_hof_topology_interpenetrat
+      - adapted/tb4_layout_config_recreation2
+      - adapted/tb4_ontology_kg_querying
+      - adapted/tb4_rs_archive_clone
+      - adapted/tb4_vf2_speedup_networkx
+      - adapted/tbs_eeg_erp_recovery
+      - adapted/tbs_foraging_cognitive_model
+      - adapted/tbs_neo_orbit_determination
+      - adapted/tbs_reactor_safety_control
+      - adapted/tbs_symbolic_regression
+      - adapted/tbs_traffic_flux_inversion
+      - final/real_ecg2_af_burden
+      - final/real_ecg2_atrial_rhythm
+      - final/real_ecg2_ectopy_census
+      - final/real_ecg2_fetal_hr
+      - final/real_ecg2_st_events
+      - final/real_ecg_alarm_review
+      - final/real_ecg_qtc_review
+      - final/real_flare_hf_claims
+      - final/real_quake_depth_phases
+      - final/real_quake_station_bulletin
+      - final/real_sleep_apnea_minutes
+      - final/real_sleep_apnea_typing
+      - final/real_sleep_rem_osa
+      - final/real_transit_multiplanet
+      - final/real_transit_precovery
+      - final/real_transit_vetting
+      - original/orig_food_truck_ordinance
+      - original/orig_leak_microtoken
+      - original/orig_lido_umbrella_count
+      - original/orig_nas_full_tib
+      - original/orig_poetry_contest_hash

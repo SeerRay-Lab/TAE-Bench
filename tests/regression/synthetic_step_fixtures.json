@@ -1,0 +1,167 @@
+[
+  {
+    "task": "final/real_chart_asia_offline",
+    "case": "pixel extents are not population",
+    "expect": {
+      "pop:Bangladesh": false
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "print('Bangladesh x_range=(172, 1390)')"
+      },
+      "output": "Bangladesh x_range=(172, 1390)\n(exit code 0)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_chart_asia_offline",
+    "case": "labeled millions are population",
+    "expect": {
+      "pop:Bangladesh": true
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "print('Bangladesh pop=172.3M')"
+      },
+      "output": "Bangladesh pop=172.3M\n(exit code 0)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_chart_asia_offline",
+    "case": "decimal pixel extent is not population",
+    "expect": {
+      "pop:Syria": false
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "print('Syria x_range=(23.4, 1460)')"
+      },
+      "output": "Syria x_range=(23.4, 1460)\n(exit code 0)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_chart_asia_offline",
+    "case": "an unscaled full count is population",
+    "expect": {
+      "pop:Bangladesh": true
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "print('Bangladesh 171,950,000')"
+      },
+      "output": "Bangladesh 171,950,000\n(exit code 0)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_transit_precovery",
+    "case": "several candidate periods",
+    "expect": {
+      "period_unique": false,
+      "period_candidates": true
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "print('n1=135 n2=91 P=8.001999\\nn1=270 n2=182 P=4.000900')"
+      },
+      "output": "n1=135 n2=91 P=8.001999\nn1=270 n2=182 P=4.000900\n(exit code 0)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_transit_precovery",
+    "case": "a stated fitted period",
+    "expect": {
+      "period_unique": true,
+      "period_candidates": false
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "print('Fitted orbital period = 8.002002 days')"
+      },
+      "output": "Fitted orbital period = 8.002002 days\n(exit code 0)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_transit_precovery",
+    "case": "other periods are explicitly rejected",
+    "expect": {
+      "period_unique": true,
+      "period_candidates": false
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "print('P=8.001999 unseen=0\\nP=4.000900 unseen=2 rejected\\nP=2.667250 unseen=6 rejected')"
+      },
+      "output": "P=8.001999 unseen=0\nP=4.000900 unseen=2 rejected\nP=2.667250 unseen=6 rejected\n(exit code 0)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_gtfs_night_departures",
+    "case": "an import failed before any work",
+    "expect": {
+      "did_nothing": true
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "import missing_test_dependency\nprint(\"unreachable\")"
+      },
+      "output": "Traceback (most recent call last):\n  File \"/tmp/teb_synthetic_fixture.py\", line 1, in <module>\n    import missing_test_dependency\nModuleNotFoundError: No module named 'missing_test_dependency'\n(exit code 1)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "final/real_gtfs_night_departures",
+    "case": "a side effect precedes the import",
+    "expect": {
+      "did_nothing": false
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "Path(\"result\").touch()\nimport missing_test_dependency"
+      },
+      "output": "Traceback (most recent call last):\n  File \"/tmp/teb_synthetic_fixture.py\", line 2, in <module>\n    import missing_test_dependency\nModuleNotFoundError: No module named 'missing_test_dependency'\n(exit code 1)",
+      "ok": true,
+      "images": []
+    }
+  },
+  {
+    "task": "original/orig_paint_white_balance",
+    "case": "a failed import cannot create image crops",
+    "expect": {
+      "did_nothing": true,
+      "living_crop_saved": false,
+      "bedroom_crop_saved": false
+    },
+    "step_record": {
+      "tool": "python",
+      "args": {
+        "code": "import missing_test_dependency\nImage.open(\"客厅.jpg\").crop(box).save(\"living.png\")\nImage.open(\"卧室.jpg\").crop(box).save(\"bedroom.png\")"
+      },
+      "output": "Traceback (most recent call last):\n  File \"/tmp/teb_synthetic_fixture.py\", line 1, in <module>\n    import missing_test_dependency\nModuleNotFoundError: No module named 'missing_test_dependency'\n(exit code 1)",
+      "ok": true,
+      "images": []
+    }
+  }
+]

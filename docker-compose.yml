@@ -1,0 +1,92 @@
+name: teb
+
+x-proxy: &proxy
+  # Optional container-reachable proxy. Empty means direct access.
+  HTTP_PROXY: ${TEB_UPSTREAM_PROXY:-}
+  HTTPS_PROXY: ${TEB_UPSTREAM_PROXY:-}
+  NO_PROXY: localhost,127.0.0.1,searxng,teb-tools
+
+services:
+  searxng:
+    # Pinned digest (pulled 2026-09-15) so engine behaviour does not drift between benchmark runs.
+    image: searxng/searxng@sha256:f1aca3f61c7ff4552b8d54c0ab7fb458e907b78f51c503210cf450c900adca2c
+    volumes:
+      - ./services/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    restart: unless-stopped
+
+  teb-tools:
+    build:
+      context: ./services/tools_docker
+      network: host
+      args:
+        http_proxy: ${TEB_BUILD_PROXY:-}
+        https_proxy: ${TEB_BUILD_PROXY:-}
+    image: teb-tools:0.2.0
+    # Replica count. Set TEB_TOOLS_REPLICAS (and a port range below) instead of `--scale`: `python -m runner run`
+    # calls `docker compose up -d teb-tools` when its tool URL does not answer, and that resets an ad-hoc --scale to 1,
+    # killing the runs on the removed replicas.
+    scale: ${TEB_TOOLS_REPLICAS:-1}
+    ports:
+      # Host port range: TEB_TOOLS_PORT_LAST >= TEB_TOOLS_PORT + replicas - 1. Docker picks a free port of the range per
+      # replica, so it is not fixed which replica gets TEB_TOOLS_PORT; utils/run_parallel.py discovers them all
+      # (`docker compose port --index N teb-tools 8080` prints one).
+      - "127.0.0.1:${TEB_TOOLS_PORT:-8765}-${TEB_TOOLS_PORT_LAST:-${TEB_TOOLS_PORT:-8765}}:8080"
+    volumes:
+      - ./workspace:/workspace
+      - ./cache:/cache
+      - ./logs:/logs
+      - ./services/models:/models
+    environment:
+      <<: *proxy
+      TEB_PROXY: ${TEB_UPSTREAM_PROXY:-}
+      TEB_SEARXNG_URL: http://searxng:8080
+      TEB_NET_MODE: ${TEB_NET_MODE:-record}
+      TEB_DEVICE: ${TEB_DEVICE:-cpu}
+      TEB_TASK_UID: ${TEB_TASK_UID:-1001}
+      # task containers live on teb-exec; code running there must not call this server directly
+      TEB_BLOCKED_SUBNETS: ${TEB_EXEC_SUBNET:-172.29.254.0/24}
+      # 1 = tool calls without a registered run use /workspace directly (tool smoke tests only)
+      TEB_ALLOW_LOCAL: ${TEB_ALLOW_LOCAL:-0}
+      AMAP_KEY: ${AMAP_KEY:-}
+      TEB_USER_AGENT: ${TEB_USER_AGENT:-}
+      TORCH_HOME: /models/torch
+      # Thread caps for the server's own numeric libraries (torch intra-op, OpenBLAS, MKL); without them every model
+      # call sizes its pool from the host core count. Worker threads for tool dispatch (anyio default: 40).
+      OMP_NUM_THREADS: ${TEB_TOOLS_CPU_THREADS:-8}
+      OPENBLAS_NUM_THREADS: ${TEB_TOOLS_CPU_THREADS:-8}
+      MKL_NUM_THREADS: ${TEB_TOOLS_CPU_THREADS:-8}
+      TEB_TOOL_THREADS: ${TEB_TOOL_THREADS:-64}
+      # onnxruntime pools of the OCR engine (0 = one spinning thread per host core) and calculator worker processes
+      TEB_OCR_THREADS: ${TEB_OCR_THREADS:-0}
+      TEB_CALC_WORKERS: ${TEB_CALC_WORKERS:-2}
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    networks:
+      - default
+      - teb-exec
+    depends_on:
+      - searxng
+    restart: unless-stopped
+
+  # Image for per-run task containers. Built with `docker compose --profile build build teb-task`; containers are
+  # started and destroyed by the benchmark runner, never by compose.
+  teb-task:
+    profiles: ["build"]
+    build:
+      context: ./services/exec_docker
+      network: host
+      args:
+        http_proxy: ${TEB_BUILD_PROXY:-}
+        https_proxy: ${TEB_BUILD_PROXY:-}
+    image: teb-task:0.3
+
+networks:
+  teb-exec:
+    name: teb-exec
+    internal: true
+    ipam:
+      config:
+        - subnet: ${TEB_EXEC_SUBNET:-172.29.254.0/24}   # change in .env if it collides with another network

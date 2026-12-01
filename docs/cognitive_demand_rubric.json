@@ -1,0 +1,43 @@
+{
+  "name": "Task cognitive demand: procedural versus strategic",
+  "theoretical_basis": [
+    {
+      "title": "OECD PISA 2018 Science Framework, Cognitive Demand",
+      "url": "https://www.oecd.org/en/publications/pisa-2018-assessment-and-analytical-framework_b25efab8-en/full-report/component-5.html",
+      "application": "Use the distinction between routine/conceptual application and strategic analysis, evidence evaluation and solution planning. This binary adaptation is our operationalization, not an OECD validated binary scale."
+    },
+    {
+      "title": "Karin Hess, A Guide for Using Webb’s Depth of Knowledge with Common Core State Standards",
+      "url": "https://portal.ct.gov/-/media/SDE/MBL/Documents/webbs_depth_of_knowledge.pdf",
+      "application": "Judge central necessary cognitive operations, rather than perceived difficulty, verbs alone, or time spent."
+    }
+  ],
+  "simple": "Procedural/conceptual execution: the indispensable deliverables can be produced using routine retrieval or measurement, applying supplied or standard unambiguous rules/models, conventional data transformations, established computations and equation solving, or routine implementation/file editing. Several steps, domain expertise and decisions among routine procedures can remain simple.",
+  "hard": "Strategic reasoning: an indispensable deliverable requires developing and testing a solution strategy, inferring an unprovided structure/relation/cause from evidence, resolving genuinely competing explanations through evidence integration, or constructing and validating a solution under interacting constraints rather than executing a determined routine. State the specific strategic gap that cannot be removed by a routine alternative.",
+  "decision_rule": "Classify the central required performance, considering all essential deliverables. A single indispensable strategic requirement makes hard; optional discussion or an unnecessarily elaborate reference route does not. For simple, describe the sufficient routine. For hard, identify the indispensable strategic choice and explain why direct routine execution cannot meet the requirement.",
+  "boundaries": [
+    "Number of tools, files, code lines, task length, specialist terminology and family/source labels do not alone determine cognitive demand.",
+    "Ordinary inverse calculation or deterministic numerical solving within a specified mathematical model does not by itself become strategic.",
+    "The mere existence of a known algorithm does not make constrained planning routine when the task requires constructing the representation/solution and validating interacting constraints.",
+    "An explicit decision procedure or diagnostic threshold can be routine; selecting an explanatory cause or separating ambiguous sources without such a procedure can be strategic.",
+    "Inspect what the task actually supplies; do not equate a reference solution’s complexity or a personally unfamiliar formula with necessary strategic demand."
+  ],
+  "annotation_evidence": "Read each entire task prompt and the key inputs/instructions needed to support the judgment. Read reference calls only if needed to establish necessary operations, not to assume a unique reference route. Give a concrete file/section/cell citation and a rationale addressing the other label. Flag boundary uncertainty without inventing numeric confidence.",
+  "reviewer_blindness": "Do not read any model runs, accuracy/results/score tables, existing labels or reviews, task difficulty labels, or data outside the assigned anonymous packets and input/reference links. Do not search for model or benchmark performance. The desired category distribution, number of successful models, identities and any target performance are not annotation inputs.",
+  "output_schema": {
+    "id": "anonymous question ID",
+    "label": "simple or hard",
+    "essential_operation": "core required operation",
+    "reason": "content rationale in Chinese",
+    "why_not_other_label": "why the other category would not fit",
+    "evidence": [
+      "input/prompt/reference path and precise location"
+    ],
+    "borderline": "Boolean"
+  },
+  "forbidden_actions": [
+    "Running task solutions/checkers",
+    "Changing source tasks, scores, inputs or this rubric",
+    "Reading other raters outputs before completing independent judgment"
+  ]
+}

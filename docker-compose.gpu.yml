@@ -1,0 +1,13 @@
+# Optional NVIDIA runtime; requires NVIDIA Container Toolkit on the host.
+# docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d
+services:
+  teb-tools:
+    environment:
+      TEB_DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

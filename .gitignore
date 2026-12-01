@@ -1,0 +1,25 @@
+# local environment and run outputs (anchored at the repository root)
+/.env
+/.venv/
+/cache/
+/logs/
+/workspace/
+/.cache/
+/services/models/hf/
+/services/models/torch/
+/results/*
+!/results/README.md
+!/results/summary.csv
+!/results/task_sets.json
+!/results/model_sizes.csv
+!/results/cost_estimates.csv
+!/results/cost_totals.csv
+!/results/openrouter_prices.csv
+!/results/openrouter_catalog.json
+!/results/official_prices.csv
+!/results/official_prices.json
+# task package from Hugging Face (see README)
+/benchmark/
+__pycache__/
+*.pyc
+

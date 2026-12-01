@@ -1,0 +1,7 @@
+# Example config for utils/run_parallel.py. Model names are opencode `--model` values (provider/model-id) that you
+# configured in ~/.config/opencode/opencode.json (see docs/quickstart.md, 配置模型 provider).
+suite: teb191
+lanes_file: utils/run_parallel_lanes.yaml   # relative to this file, the repository root or utils/
+tools: auto                             # or a list: [http://127.0.0.1:8765, http://127.0.0.1:8766]
+models:
+  - {model: myprovider/my-model, concurrency: 4}

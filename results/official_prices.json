@@ -1,0 +1,64 @@
+{
+  "date_asia_shanghai": "2026-11-17",
+  "checked_at_utc": "2026-11-17T02:58:56.214939+00:00",
+  "source_url": "https://docs.volcengine.com/docs/ark/model-pricing?lang=zh",
+  "source_sha256": "41ac4e2635692a74028d745a167ee4dd4131b392942b55d8ec076a3687f6a7b6",
+  "billing_mode": "standard online inference; not low-priority, low-latency or Batch",
+  "native_currency": "CNY",
+  "native_unit": "per million tokens",
+  "fx": {
+    "source_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "date": "2026-11-16",
+    "EUR_USD": "1.1014",
+    "EUR_CNY": "7.3425",
+    "USD_per_CNY_formula": "EUR_USD / EUR_CNY",
+    "source_sha256": "cb974a2c0a0427fc8570c8459c472032877f9f3290d1a93b10cfa26fd2c998bd"
+  },
+  "models": [
+    {
+      "model": "Doubao-Seed-2.1-Pro",
+      "official_model_id": "doubao-seed-2-1-pro-260628",
+      "native_pricing_per_million": {
+        "prompt": "6",
+        "input_cache_read": "1.2",
+        "completion": "30",
+        "internal_reasoning": "30"
+      },
+      "cache_storage_cny_per_million_token_hours": "0.017",
+      "native_audio_input_cny_per_million": null,
+      "native_audio_cache_hit_cny_per_million": null,
+      "normalized_usd_per_token": {
+        "prompt": "9.00020429009193054136874361593462717058222676200204290091931E-7",
+        "input_cache_read": "1.80004085801838610827374872318692543411644535240040858018386E-7",
+        "completion": "0.00000450010214504596527068437180796731358529111338100102145045965",
+        "internal_reasoning": "0.00000450010214504596527068437180796731358529111338100102145045965"
+      }
+    },
+    {
+      "model": "Doubao-Seed-2.1-Lite",
+      "official_model_id": "doubao-seed-2-1-lite-260915",
+      "native_pricing_per_million": {
+        "prompt": "0.8",
+        "input_cache_read": "0.16",
+        "completion": "2.7",
+        "internal_reasoning": "2.7"
+      },
+      "cache_storage_cny_per_million_token_hours": "0.017",
+      "native_audio_input_cny_per_million": "12",
+      "native_audio_cache_hit_cny_per_million": "2.4",
+      "normalized_usd_per_token": {
+        "prompt": "1.20002723867892407218249914879128362274429690160027238678924E-7",
+        "input_cache_read": "2.40005447735784814436499829758256724548859380320054477357848E-8",
+        "completion": "4.05009193054136874361593462717058222676200204290091930541369E-7",
+        "internal_reasoning": "4.05009193054136874361593462717058222676200204290091930541369E-7"
+      }
+    }
+  ],
+  "limitations": [
+    "Original model versions retained; current series standard online prices used.",
+    "Only normalized non-audio inputs and cache hits are costed; task audio is transcribed by tools rather than sent as native model audio.",
+    "Reasoning and exclusive output each billed once at the output rate.",
+    "No token-hours available: cache storage 0.017 CNY/M tokens/hour is not included.",
+    "All selected official-model cache-write token components are zero."
+  ]
+}

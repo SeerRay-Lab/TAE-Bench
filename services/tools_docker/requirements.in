@@ -1,0 +1,57 @@
+# Runtime dependencies for teb-tools. torch/torchvision come from the cu128 index (see Dockerfile).
+# The image installs the pinned set in requirements.lock (the versions of the evaluation image).
+
+# server
+mcp>=1.20,<2
+uvicorn[standard]
+httpx
+pydantic>=2
+
+# numeric / text
+numpy
+scipy
+sympy
+python-dateutil
+tzdata
+holidays
+pint
+regex
+jieba
+pyspellchecker
+
+# image
+pillow
+opencv-python-headless
+zxing-cpp
+pyzbar
+webcolors
+
+# documents
+pypdfium2
+pdfplumber
+python-docx
+python-pptx
+openpyxl
+
+# web
+trafilatura
+lxml_html_clean
+
+# models
+transformers
+sentencepiece
+sentence-transformers
+bm25s
+# 3.9 switched the bundled default models to PP-OCRv6 small; the recorded gold paths match that default exactly.
+rapidocr==3.9.2   # 3.10 loads models lazily and every OCR call then fails with "Invalid OCR configuration" (2026-10-31)
+onnxruntime
+librosa
+soundfile
+soxr
+beat_this @ https://github.com/CPJKU/beat_this/archive/refs/heads/main.zip
+
+# fixtures / tests (run inside the container)
+qrcode
+python-barcode
+pyarrow
+pytest

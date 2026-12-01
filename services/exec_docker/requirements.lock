@@ -1,0 +1,20 @@
+# pip freeze of teb-task:0.3 used for the teb191 evaluation (sha256:95417e8fe42d621b411aedc73a8856fb3cb3c07f72972157ff1788035b1f41a5).
+# The Dockerfile installs exactly these versions.
+contourpy==1.4.0
+cycler==0.12.1
+et_xmlfile==2.0.0
+fonttools==4.68.0
+kiwisolver==1.5.1
+matplotlib==3.11.2
+mpmath==1.3.0
+numpy==2.5.4
+openpyxl==3.1.5
+packaging==26.3
+pandas==3.1.0
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==3.0.0
+scipy==1.18.1
+six==1.17.0
+sympy==1.14.0
+tzdata==2026.6

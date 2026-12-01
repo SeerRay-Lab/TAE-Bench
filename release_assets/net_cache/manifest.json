@@ -1,0 +1,13 @@
+{
+ "file": "net_cache.tar.gz",
+ "sha256": "bc313e999a3f6b5489828ebb086dd442e91785d696bd1194c73197af1d8e8c00",
+ "bytes": 13732101,
+ "entries": 178,
+ "per_namespace": {
+  "poi_osm_nominatim": 66,
+  "poi_osm_overpass": 1,
+  "poi_osm_photon": 1,
+  "web_fetch": 110
+ },
+ "source": "Recorded responses for offline tool replay."
+}
