@@ -178,10 +178,10 @@ For aggregate results see [`results/summary.csv`](results/summary.csv) and the [
 ### Per-task results
 
 <p align="center">
-  <img src="assets/per_task_results.png" width="100%" alt="Which tasks each model solves">
+  <a href="assets/per_task_results.png"><img src="assets/per_task_results.png" width="100%" alt="Which tasks each model solves"></a>
 </p>
 
-> **Which tasks each model solves.** Rows are the 27 models, ordered by tasks solved; columns are the 191 tasks, grouped into the eight task domains, with routine tasks before strategic ones and each group ordered by how many models solve the task. A filled cell is a correct run, shaded by its EIR.
+> **Which tasks each model solves.** Rows are the 27 models, ordered by tasks solved; columns are the 191 tasks, grouped into the eight task domains, with routine tasks before strategic ones and each group ordered by how many models solve the task. A filled cell is a correct run, shaded by its EIR. Click the figure to open it at full size; [`assets/per_task_results.pdf`](assets/per_task_results.pdf) is a vector version for unlimited zoom.
 
 The result of every model on every task (solved or not, steps, EIR, task type, domain and subdomain) is in [`results/per_task.csv`](results/per_task.csv).
 
