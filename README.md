@@ -28,7 +28,7 @@ TAE-Bench evaluates LLM agents on 191 long-horizon multimodal tool-use tasks wit
 
 > **How TAE-Bench is built and scored.** (1) Tasks are composed, checked deterministically, and replayed. (2) Independent human solutions are merged and adjudicated into an evidence graph whose nodes pair a claim with a check. (3) Models run under a unified harness with a shared tool catalog, and each run is archived. (4) Every call receives one label from the recorded evidence: `Effective`, `Redundant`, `Repeat`, or `Error`. (5) We report accuracy, the effective interaction rate (EIR), and call scale and resources.
 
-This repository contains the toolkit source code, the programs for running and scoring, the build configuration of the tool service and the task container, and aggregate results for the 27 models in the paper. The tasks (task prompts, materials, reference answers, checkers, and evidence graphs) and the tool model weights are on Hugging Face: [huggingface.co/datasets/SeerRay-Lab/TAE-Bench](https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench); download them after requesting access, as described in [Quick start](docs/quickstart.md).
+This repository contains the toolkit source code, the programs for running and scoring, the build configuration of the tool service and the task container, and aggregate and per-task results for the 27 models in the paper. The tasks (task prompts, materials, reference answers, checkers, and evidence graphs) and the tool model weights are on Hugging Face: [huggingface.co/datasets/SeerRay-Lab/TAE-Bench](https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench); download them after requesting access, as described in [Quick start](docs/quickstart.md).
 
 ## Tasks
 
@@ -175,6 +175,16 @@ Tasks are grouped by the cognitive operations they require; for the criteria and
 
 For aggregate results see [`results/summary.csv`](results/summary.csv) and the [results notes](results/README.md). Steps and tokens are averages over the tasks measured; when accuracy is equal, the model with the higher EIR ranks first.
 
+### Per-task results
+
+<p align="center">
+  <img src="assets/per_task_results.png" width="100%" alt="Which tasks each model solves">
+</p>
+
+> **Which tasks each model solves.** Rows are the 27 models, ordered by tasks solved; columns are the 191 tasks, grouped into the eight task domains, with routine tasks before strategic ones and each group ordered by how many models solve the task. A filled cell is a correct run, shaded by its EIR.
+
+The result of every model on every task (solved or not, steps, EIR, task type, domain and subdomain) is in [`results/per_task.csv`](results/per_task.csv).
+
 ## Toolkit
 
 TAE-Bench's toolkit `teb-tools` is provided with its source in this repository and exposes interfaces through MCP (`/mcp`) and REST (`/v1/tools/{name}`). The model under test calls tools through MCP and processes materials in `/workspace` of the task container; the tool service records call traces and per-step snapshots for the runner's scoring and evidence-graph labeling.
@@ -243,8 +253,8 @@ For starting the tool service, configuring models, and running see [`docs/quicks
 | `utils/` | Parallel evaluation, score aggregation, reference-solution replay, environment self-check |
 | `release_assets/net_cache/` | Recorded web-page cache for networked tasks |
 | `docs/` | Selection record, cognitive-demand grouping, metrics, evidence-graph protocol, run-result classification, known issues |
-| `results/` | Aggregate scores and cost estimates for the 27 models |
-| `assets/` | Figures from the paper used in this README |
+| `results/` | Aggregate scores, per-task results and cost estimates for the 27 models |
+| `assets/` | Figures used in this README |
 
 For known issues see [`docs/known_issues.md`](docs/known_issues.md).
 

@@ -11,6 +11,7 @@
 !/results/README.md
 !/results/summary.csv
 !/results/task_sets.json
+!/results/per_task.csv
 !/results/model_sizes.csv
 !/results/cost_estimates.csv
 !/results/cost_totals.csv

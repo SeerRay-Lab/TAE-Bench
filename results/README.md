@@ -17,11 +17,28 @@ When accuracy is equal, the model with the higher EIR ranks first.
 | --- | --- |
 | `summary.csv` | Per-model summary on `teb191` (191 tasks), `routine` (148 routine tasks), and `strategic` (43 strategic tasks) |
 | `task_sets.json` | Members of the three task sets |
+| `per_task.csv` | The result of every model on every task: 27 × 191 = 5157 rows |
 | `model_sizes.csv` | Model parameter sizes and sources |
 | `cost_estimates.csv`, `cost_totals.csv` | Token usage, itemized costs, and totals per task set |
 | `openrouter_prices.csv`, `openrouter_catalog.json`, `official_prices.{csv,json}` | Price snapshots used for cost estimation (2026-11-17) |
 
-The published tables contain aggregate results and cost estimates. For locally collected data, provide a compatible per-run token table as `results/runs.csv` before running `python3 -I -B utils/estimate_token_costs.py --root .`. See the [metric definitions](../docs/metrics.md).
+The published tables contain aggregate results, per-task results and cost estimates. For locally collected data, provide a compatible per-run token table as `results/runs.csv` before running `python3 -I -B utils/estimate_token_costs.py --root .`. See the [metric definitions](../docs/metrics.md).
+
+## Per-task results
+
+`per_task.csv` has one row per model and task, for the 5157 runs counted toward the results; the per-model numbers of `summary.csv` (correct, accuracy, EIR, mean steps) follow from it.
+
+| Column | Content |
+| --- | --- |
+| `model` | Model name, as in `summary.csv` |
+| `task` | Task name, as in `task_sets.json` |
+| `task_type` | `routine` or `strategic` (cognitive-demand grouping) |
+| `domain`, `subdomain` | Task domain and subdomain, as in the domain figure of the paper; each task is counted once, by its primary requested judgment or deliverable |
+| `solved` | 1 if the final answer is correct, otherwise 0 |
+| `steps` | Number of tool calls initiated by the model, excluding `submit_answer` |
+| `effective_rate` | Effective steps ÷ total steps of the run; empty for the two runs whose labels could not be computed and for runs without a tool call |
+
+EIR in `summary.csv` is the mean `effective_rate` over the correctly answered runs of a model; see [`../docs/metrics.md`](../docs/metrics.md).
 
 ## Notes
 
