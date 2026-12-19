@@ -34,8 +34,8 @@ This repository contains the toolkit source code, the programs for running and s
 
 | Source | Tasks |
 | --- | ---: |
-| Original (`benchmark/final/`, `benchmark/original/`, and 2 early tasks) | 106 |
-| Adapted from public benchmarks (`benchmark/adapted/` and 9 early tasks) | 85 |
+| Original (real or self-made materials) | 106 |
+| Adapted from public benchmarks | 85 |
 | **Total** | **191** |
 
 Extracting the task package yields `benchmark/`: the task suite is at `benchmark/suites/teb191.json`, and the directory structure is described in `benchmark/README.md`. For the selection criteria see [`docs/release.md`](docs/release.md); for a complete example of one task see [`docs/task_example.md`](docs/task_example.md).
